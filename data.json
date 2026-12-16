@@ -1,0 +1,23 @@
+[
+    {
+        "title": "Python Basics",
+        "subject": "Programming",
+        "content": "Introduction to Python",
+        "pages": 15,
+        "status": "Completed"
+    },
+    {
+        "title": "Database Design",
+        "subject": "Database",
+        "content": "Learning SQL and ERD",
+        "pages": 20,
+        "status": "In Progress"
+    },
+    {
+        "title": "Network Security",
+        "subject": "Networking",
+        "content": "Understanding network protection",
+        "pages": 12,
+        "status": "Not Started"
+    }
+]

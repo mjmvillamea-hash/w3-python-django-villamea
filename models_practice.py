@@ -1,3 +1,6 @@
+import json
+
+
 class StudyNote:
     def __init__(self, title, subject, content, pages, status):
         self.title = title
@@ -65,3 +68,35 @@ print("-" * 50)
 
 print(f"Invalid Note: {invalid_note}")
 print(f"Can Save: {invalid_note.can_save()}")
+
+
+# CHALLENGE: Save three StudyNote objects to JSON
+print("\nSAVING STUDY NOTES TO JSON")
+print("=" * 50)
+
+with open("data.json", "w") as file:
+    json.dump([note.to_dict() for note in notes], file, indent=4)
+
+print("Study notes successfully saved to data.json!")
+
+
+# CHALLENGE: Load JSON data and convert it back into objects
+print("\nLOADING STUDY NOTES FROM JSON")
+print("=" * 50)
+
+with open("data.json", "r") as file:
+    loaded_data = json.load(file)
+
+loaded_notes = [
+    StudyNote(
+        item["title"],
+        item["subject"],
+        item["content"],
+        item["pages"],
+        item["status"]
+    )
+    for item in loaded_data
+]
+
+for note in loaded_notes:
+    print(f"Loaded Study Note: {note}")
